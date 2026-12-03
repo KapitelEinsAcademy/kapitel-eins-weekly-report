@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapitel Eins | Weekly Operations Report</title>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-light: #1e3557;
+      --orange: #F0643B;
+      --orange-hover: #d8522b;
+      --cream: #FAF4EB;
+      --cream-dark: #F1E6D6;
+      --white: #FFFFFF;
+      --border: #E2D5C3;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --success: #15803D;
+      --danger: #B91C1C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      border-bottom: 4px solid var(--orange);
+      box-shadow: 0 10px 25px rgba(19, 34, 56, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: var(--orange);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .app-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .app-header p {
+      color: var(--cream-dark);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .meta-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      box-shadow: 0 3px 12px rgba(19, 34, 56, 0.05);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(19, 34, 56, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--cream);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .step-num {
+      background-color: var(--orange);
+      color: var(--white);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background-color: #FFFDF9;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      unicode-bidi: plaintext;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(240, 100, 59, 0.15);
+      background-color: var(--white);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* Dynamic Repeater Rows */
+    .repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .repeater-row {
+      background-color: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-add {
+      background-color: var(--cream);
+      color: var(--navy);
+      border: 1.5px dashed var(--navy);
+      padding: 7px 13px;
+      font-size: 12.5px;
+    }
+
+    .btn-add:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-remove {
+      background-color: #FEE2E2;
+      color: var(--danger);
+      padding: 7px 11px;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-remove:hover {
+      background-color: var(--danger);
+      color: var(--white);
+    }
+
+    /* Summary Pill */
+    .calc-note {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--navy);
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    .calc-note span strong {
+      color: var(--orange);
+    }
+
+    /* Action Bar */
+    .actions-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(19, 34, 56, 0.08);
+    }
+
+    .btn-preview {
+      background-color: var(--cream);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 12px 20px;
+    }
+
+    .btn-preview:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-send {
+      background-color: var(--orange);
+      color: var(--white);
+      padding: 12px 24px;
+      font-size: 14.5px;
+    }
+
+    .btn-send:hover {
+      background-color: var(--orange-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Status Alert */
+    .alert {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .alert-success {
+      background-color: #DCFCE7;
+      color: var(--success);
+      border: 1px solid #86EFAC;
+      display: block;
+    }
+
+    .alert-error {
+      background-color: #FEE2E2;
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+      display: block;
+    }
+
+    /* Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 34, 56, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-top {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-top h3 {
+      font-size: 15px;
+    }
+
+    .btn-close {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      background: #F3ECE1;
+    }
+
+    .signature-preview {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div>
+        <span class="brand-badge">Kapitel Eins Sprachakademie</span>
+        <h1>Weekly Operations Report</h1>
+        <p>Thursday Executive Summary &amp; Operations Dispatch System</p>
+      </div>
+      <div class="signature-preview" style="color: #FAF4EB;">
+        <div><strong>Mohamed Khaled</strong></div>
+        <div>Administrative &amp; Operations Lead</div>
+      </div>
+    </header>
+
+    <!-- REPORT META -->
+    <div class="meta-bar">
+      <div class="field" style="margin-bottom:0;">
+        <label for="reportWeek">Report Period / Week *</label>
+        <input type="text" id="reportWeek" placeholder="e.g. Nov 28 – Dec 3, 2026 (Week 48)" required />
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="recipientEmail">Owner Email (To)</label>
+        <input type="email" id="recipientEmail" value="kapiteleins.1@gmail.com" />
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="ccEmail">Optional CC Email</label>
+        <input type="email" id="ccEmail" placeholder="e.g. academic@kapiteleins.com" />
+      </div>
+    </div>
+
+    <!-- 1. LEADS & TOP DEMANDED LEVELS -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">1</span>
+          <span>Leads &amp; Top Demanded Levels (الليدز وأكثر المستويات طلباً)</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="totalLeads">Total Leads This Week (إجمالي الليدز)</label>
+          <input type="number" id="totalLeads" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label for="topLevels">Top Demanded Levels / Programs (أكثر Levels اتسأل عليها)</label>
+          <input type="text" id="topLevels" placeholder="e.g. A1.1, A2, Conversation, Sprachcafé, Train to Teach" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="leadsNotes">Leads Highlights / Notes (ملاحظات إضافية عن الليدز)</label>
+        <textarea id="leadsNotes" placeholder="مثال: إقبال كبير على مواعيد المساء أونلاين، وأسئلة متكررة عن A1.1..."></textarea>
+      </div>
+    </section>
+
+    <!-- 2. BOOKINGS & REVENUE -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">2</span>
+          <span>Bookings &amp; Revenue (الحجوزات والتكلفة - Follow-up vs New)</span>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="field">
+          <label for="totalBookings">Total Bookings (إجمالي الحجوزات)</label>
+          <input type="number" id="totalBookings" min="0" value="0" oninput="updateBookingStats()" />
+        </div>
+        <div class="field">
+          <label for="totalRevenue">Total Revenue in EGP (إجمالي التكلفة/الإيراد)</label>
+          <input type="number" id="totalRevenue" min="0" step="1" value="0" oninput="updateBookingStats()" />
+        </div>
+        <div class="field">
+          <label for="followUpBookings">Follow-up Bookings (حجوزات الفولو أب - طلابنا)</label>
+          <input type="number" id="followUpBookings" min="0" value="0" oninput="updateBookingStats()" />
+        </div>
+        <div class="field">
+          <label for="newBookings">New Student Bookings (حجوزات جديدة من بره)</label>
+          <input type="number" id="newBookings" min="0" value="0" oninput="updateBookingStats()" />
+        </div>
+      </div>
+      <div class="calc-note" id="bookingCalcSummary">
+        <span>Follow-up Share: <strong id="followUpPctText">0%</strong></span>
+        <span>New Leads Share: <strong id="newPctText">0%</strong></span>
+        <span>Avg. Booking Value: <strong id="avgTicketText">0 EGP</strong></span>
+      </div>
+    </section>
+
+    <!-- 3. CANCELLED SESSIONS -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">3</span>
+          <span>Cancelled Sessions (السيشنات اللي اتلغت)</span>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addCancelledRow()">+ Add Cancelled Session</button>
+      </div>
+      <div class="repeater-list" id="cancelledList"></div>
+    </section>
+
+    <!-- 4. COMPLAINTS & STUDENT ISSUES -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">4</span>
+          <span>Complaints &amp; Student Issues (الشكاوى ومشاكل الطلاب وحلولها)</span>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addComplaintRow()">+ Add Complaint / Issue</button>
+      </div>
+      <div class="repeater-list" id="complaintsList"></div>
+    </section>
+
+    <!-- 5. LOW-CAPACITY GROUPS (MARKETING) -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">5</span>
+          <span>Low-Capacity Groups for Marketing (جروبات عددها قليل ومحتاجة ماركتينج)</span>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addLowCapRow()">+ Add Low-Capacity Group</button>
+      </div>
+      <div class="repeater-list" id="lowCapList"></div>
+    </section>
+
+    <!-- 6. UPCOMING GROUPS TO OPEN -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">6</span>
+          <span>Upcoming Groups to Open (جروبات محتاجين نفتحها الفترة الجاية)</span>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addUpcomingRow()">+ Add Upcoming Group</button>
+      </div>
+      <div class="repeater-list" id="upcomingList"></div>
+    </section>
+
+    <!-- SUBMIT / PREVIEW BAR -->
+    <div class="actions-bar">
+      <div class="signature-preview">
+        Sending as <strong>Mohamed Khaled</strong> • Administrative &amp; Operations Lead
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-preview" id="btnPreview" onclick="handlePreview()">
+          👁 Preview Email
+        </button>
+        <button type="button" class="btn btn-send" id="btnSend" onclick="handleSend()">
+          ✈ Send Weekly Report
+        </button>
+      </div>
+    </div>
+
+    <div id="statusAlert" class="alert"></div>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Email Preview — Weekly Operations Report</h3>
+        <button type="button" class="btn-close" onclick="closePreview()">Close ✕</button>
+      </div>
+      <div class="modal-body" id="previewContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Set default current week range on load
+    (function setDefaultWeek() {
+      const today = new Date();
+      const weekInput = document.getElementById('reportWeek');
+      if (!weekInput.value) {
+        const formattedDate = today.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+        weekInput.value = `Week Ending ${formattedDate}`;
+      }
+    })();
+
+    function updateBookingStats() {
+      const total = Number(document.getElementById('totalBookings').value) || 0;
+      const revenue = Number(document.getElementById('totalRevenue').value) || 0;
+      const followUp = Number(document.getElementById('followUpBookings').value) || 0;
+      const newB = Number(document.getElementById('newBookings').value) || 0;
+
+      const fPct = total > 0 ? Math.round((followUp / total) * 100) : 0;
+      const nPct = total > 0 ? Math.round((newB / total) * 100) : 0;
+      const avg = total > 0 ? Math.round(revenue / total).toLocaleString('en-US') : 0;
+
+      document.getElementById('followUpPctText').textContent = `${fPct}%`;
+      document.getElementById('newPctText').textContent = `${nPct}%`;
+      document.getElementById('avgTicketText').textContent = `${avg} EGP`;
+    }
+
+    // 3. Cancelled Sessions Row
+    function addCancelledRow(vals = {}) {
+      const list = document.getElementById('cancelledList');
+      const row = document.createElement('div');
+      row.className = 'repeater-row cancel-row';
+      row.innerHTML = `
+        <div class="row-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>Instructor (الانستراكتور)</label>
+            <input type="text" class="c-instructor" placeholder="Instructor name" value="${escAttr(vals.instructor || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Group / Level (الجروب)</label>
+            <input type="text" class="c-group" placeholder="e.g. A1.2 - G4" value="${escAttr(vals.group || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>When Cancelled (امتى اتلغت)</label>
+            <input type="text" class="c-datetime" placeholder="e.g. Tue 01 Dec - 6:00 PM" value="${escAttr(vals.datetime || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Reason (السبب)</label>
+            <input type="text" class="c-reason" placeholder="Reason for cancellation" value="${escAttr(vals.reason || '')}" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-remove" onclick="this.closest('.repeater-row').remove()">Remove</button>
+          </div>
+        </div>
+      `;
+      list.appendChild(row);
+    }
+
+    // 4. Complaints Row
+    function addComplaintRow(vals = {}) {
+      const list = document.getElementById('complaintsList');
+      const row = document.createElement('div');
+      row.className = 'repeater-row complaint-row';
+      const statusVal = vals.status || 'Resolved';
+      row.innerHTML = `
+        <div class="row-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>Student / Group (الطالب أو الجروب)</label>
+            <input type="text" class="cm-student" placeholder="Student name or group" value="${escAttr(vals.student || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Issue / Complaint (المشكلة)</label>
+            <input type="text" class="cm-issue" placeholder="Describe issue" value="${escAttr(vals.issue || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Status (اتحلت ولا لأ)</label>
+            <select class="cm-status">
+              <option value="Resolved" ${statusVal === 'Resolved' ? 'selected' : ''}>Resolved (تم الحل)</option>
+              <option value="In Progress" ${statusVal === 'In Progress' ? 'selected' : ''}>In Progress (جاري المتابعة)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Resolution / Action (الحل اللي تم)</label>
+            <input type="text" class="cm-resolution" placeholder="Action taken or next step" value="${escAttr(vals.resolution || '')}" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-remove" onclick="this.closest('.repeater-row').remove()">Remove</button>
+          </div>
+        </div>
+      `;
+      list.appendChild(row);
+    }
+
+    // 5. Low-Capacity Group Row
+    function addLowCapRow(vals = {}) {
+      const list = document.getElementById('lowCapList');
+      const row = document.createElement('div');
+      row.className = 'repeater-row lowcap-row';
+      row.innerHTML = `
+        <div class="row-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>Group / Level (الجروب)</label>
+            <input type="text" class="lc-group" placeholder="e.g. A2.1 Offline" value="${escAttr(vals.groupName || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Schedule (المواعيد)</label>
+            <input type="text" class="lc-schedule" placeholder="e.g. Sun/Tue/Thu 5 PM" value="${escAttr(vals.schedule || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Current Count (العدد الحالي)</label>
+            <input type="text" class="lc-count" placeholder="e.g. 3 / 10" value="${escAttr(vals.currentCount || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Marketing Push Note (توجيه الماركتينج)</label>
+            <input type="text" class="lc-note" placeholder="Target audience / urgency" value="${escAttr(vals.marketingNote || '')}" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-remove" onclick="this.closest('.repeater-row').remove()">Remove</button>
+          </div>
+        </div>
+      `;
+      list.appendChild(row);
+    }
+
+    // 6. Upcoming Group Row
+    function addUpcomingRow(vals = {}) {
+      const list = document.getElementById('upcomingList');
+      const row = document.createElement('div');
+      row.className = 'repeater-row upcoming-row';
+      row.innerHTML = `
+        <div class="row-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>Level / Program (المستوى/الكورس)</label>
+            <input type="text" class="up-level" placeholder="e.g. B1.1 Online" value="${escAttr(vals.level || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Proposed Schedule (المواعيد المقترحة)</label>
+            <input type="text" class="up-schedule" placeholder="e.g. Sat/Mon/Wed 7 PM" value="${escAttr(vals.proposedSchedule || '')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Demand / Reason (سبب الفتح)</label>
+            <input type="text" class="up-reason" placeholder="Waiting list / level progression" value="${escAttr(vals.demandReason || '')}" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-remove" onclick="this.closest('.repeater-row').remove()">Remove</button>
+          </div>
+        </div>
+      `;
+      list.appendChild(row);
+    }
+
+    function collectFormData() {
+      const cancelledSessions = [];
+      document.querySelectorAll('.cancel-row').forEach(r => {
+        const instructor = r.querySelector('.c-instructor').value.trim();
+        const group = r.querySelector('.c-group').value.trim();
+        const datetime = r.querySelector('.c-datetime').value.trim();
+        const reason = r.querySelector('.c-reason').value.trim();
+        if (instructor || group || datetime || reason) {
+          cancelledSessions.push({ instructor, group, datetime, reason });
+        }
+      });
+
+      const complaints = [];
+      document.querySelectorAll('.complaint-row').forEach(r => {
+        const student = r.querySelector('.cm-student').value.trim();
+        const issue = r.querySelector('.cm-issue').value.trim();
+        const status = r.querySelector('.cm-status').value;
+        const resolution = r.querySelector('.cm-resolution').value.trim();
+        if (student || issue || resolution) {
+          complaints.push({ student, issue, status, resolution });
+        }
+      });
+
+      const lowCapacityGroups = [];
+      document.querySelectorAll('.lowcap-row').forEach(r => {
+        const groupName = r.querySelector('.lc-group').value.trim();
+        const schedule = r.querySelector('.lc-schedule').value.trim();
+        const currentCount = r.querySelector('.lc-count').value.trim();
+        const marketingNote = r.querySelector('.lc-note').value.trim();
+        if (groupName || schedule || currentCount || marketingNote) {
+          lowCapacityGroups.push({ groupName, schedule, currentCount, marketingNote });
+        }
+      });
+
+      const upcomingGroups = [];
+      document.querySelectorAll('.upcoming-row').forEach(r => {
+        const level = r.querySelector('.up-level').value.trim();
+        const proposedSchedule = r.querySelector('.up-schedule').value.trim();
+        const demandReason = r.querySelector('.up-reason').value.trim();
+        if (level || proposedSchedule || demandReason) {
+          upcomingGroups.push({ level, proposedSchedule, demandReason });
+        }
+      });
+
+      return {
+        reportWeek: document.getElementById('reportWeek').value.trim(),
+        recipientEmail: document.getElementById('recipientEmail').value.trim(),
+        ccEmail: document.getElementById('ccEmail').value.trim(),
+        totalLeads: document.getElementById('totalLeads').value || 0,
+        topLevels: document.getElementById('topLevels').value.trim(),
+        leadsNotes: document.getElementById('leadsNotes').value.trim(),
+        totalBookings: document.getElementById('totalBookings').value || 0,
+        totalRevenue: document.getElementById('totalRevenue').value || 0,
+        followUpBookings: document.getElementById('followUpBookings').value || 0,
+        newBookings: document.getElementById('newBookings').value || 0,
+        cancelledSessions,
+        complaints,
+        lowCapacityGroups,
+        upcomingGroups
+      };
+    }
+
+    function handlePreview() {
+      const data = collectFormData();
+      if (!data.reportWeek) {
+        showAlert('error', 'من فضلك حدد فترة التقرير (Report Period / Week) أولاً.');
+        return;
+      }
+      setLoading(true);
+      google.script.run
+        .withSuccessHandler(html => {
+          setLoading(false);
+          document.getElementById('previewContent').innerHTML = html;
+          document.getElementById('previewModal').classList.add('open');
+        })
+        .withFailureHandler(err => {
+          setLoading(false);
+          showAlert('error', 'تعذر تحميل المعاينة: ' + err.message);
+        })
+        .previewReport(data);
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function handleSend() {
+      const data = collectFormData();
+      if (!data.reportWeek) {
+        showAlert('error', 'من فضلك حدد فترة التقرير (Report Period / Week) قبل الإرسال.');
+        return;
+      }
+      if (!data.recipientEmail) {
+        showAlert('error', 'من فضلك أدخل إيميل المستلم.');
+        return;
+      }
+
+      setLoading(true);
+      google.script.run
+        .withSuccessHandler(res => {
+          setLoading(false);
+          if (res.success) {
+            showAlert('success', res.message);
+          } else {
+            showAlert('error', res.message);
+          }
+        })
+        .withFailureHandler(err => {
+          setLoading(false);
+          showAlert('error', 'حدث خطأ أثناء الإرسال: ' + err.message);
+        })
+        .submitAndSendReport(data);
+    }
+
+    function setLoading(isLoading) {
+      document.getElementById('btnPreview').disabled = isLoading;
+      document.getElementById('btnSend').disabled = isLoading;
+      document.getElementById('btnSend').textContent = isLoading ? 'Sending...' : '✈ Send Weekly Report';
+    }
+
+    function showAlert(type, msg) {
+      const el = document.getElementById('statusAlert');
+      el.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+      el.textContent = msg;
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function escAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+  </script>
+</body>
+</html>
